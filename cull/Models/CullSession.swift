@@ -195,9 +195,9 @@ final class CullSession {
     }
 
     private func restoreCursorPosition() {
-        guard let group = selectedGroup else { return }
+        guard let group = selectedGroup, !group.photos.isEmpty else { return }
         let saved = groupCursorPositions[group.id] ?? 0
-        let clamped = min(saved, group.photos.count - 1)
+        let clamped = min(max(saved, 0), group.photos.count - 1)
         selectedPhotoIndex = clamped
         // If restored position is filtered, find nearest visible
         if isPhotoFiltered(group.photos[clamped]) {
@@ -218,7 +218,8 @@ final class CullSession {
     }
 
     private func ensureVisibleInGroup() {
-        guard let group = selectedGroup else { return }
+        guard let group = selectedGroup, !group.photos.isEmpty else { return }
+        selectedPhotoIndex = min(max(selectedPhotoIndex, 0), group.photos.count - 1)
         // Try forward from current position
         for i in selectedPhotoIndex..<group.photos.count {
             if !isPhotoFiltered(group.photos[i]) {
@@ -253,7 +254,9 @@ final class CullSession {
         guard !visible.isEmpty, count > 0 else { return [] }
         guard let current = selectedPhoto,
               let vi = visible.firstIndex(where: { $0.id == current.id }) else { return [] }
-        return (1...min(count, visible.count - 1)).map { i in
+        let reach = min(count, visible.count - 1)
+        guard reach > 0 else { return [] }
+        return (1...reach).map { i in
             visible[(vi + i) % visible.count]
         }
     }
@@ -264,7 +267,9 @@ final class CullSession {
         guard !visible.isEmpty, count > 0 else { return [] }
         guard let current = selectedPhoto,
               let vi = visible.firstIndex(where: { $0.id == current.id }) else { return [] }
-        return (1...min(count, visible.count - 1)).map { i in
+        let reach = min(count, visible.count - 1)
+        guard reach > 0 else { return [] }
+        return (1...reach).map { i in
             visible[(vi - i + visible.count) % visible.count]
         }
     }
@@ -272,7 +277,7 @@ final class CullSession {
     /// Returns the first visible photo from the next and previous `groupCount` groups.
     /// Interleaved closest-first so nearest groups are cached with highest priority.
     func adjacentGroupRepresentatives(groupCount: Int = 15) -> [Photo] {
-        guard !groups.isEmpty else { return [] }
+        guard !groups.isEmpty, groupCount > 0 else { return [] }
         var result: [Photo] = []
         for offset in 1...groupCount {
             let nextIdx = (selectedGroupIndex + offset) % groups.count
@@ -628,9 +633,9 @@ final class CullSession {
         }
 
         if !restored {
-            selectedGroupIndex = min(selectedGroupIndex, groups.count - 1)
+            selectedGroupIndex = min(max(selectedGroupIndex, 0), groups.count - 1)
             if let group = selectedGroup {
-                selectedPhotoIndex = min(selectedPhotoIndex, group.photos.count - 1)
+                selectedPhotoIndex = min(max(selectedPhotoIndex, 0), group.photos.count - 1)
             }
         }
 
