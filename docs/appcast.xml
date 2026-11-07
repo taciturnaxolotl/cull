@@ -6,6 +6,23 @@
     <description>Most recent updates to Cull</description>
     <language>en</language>
     <item>
+      <title>Version 0.3.1</title>
+      <pubDate>Sat, 07 Nov 2026 20:27:58 +0000</pubDate>
+      <sparkle:version>0.3.1</sparkle:version>
+      <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<h2>Crash fix</h2>
+<p>Cull no longer crashes when a filter hides every photo but the one you're looking at. Working out which photos to keep preloaded asked for neighbors that didn't exist, and that brought the whole app down.</p>
+<h2>Misc</h2>
+<p>Reopening a workspace with an odd saved position now lands on a valid photo instead of risking a crash.</p>]]></description>
+      <enclosure
+        url="https://github.com/taciturnaxolotl/cull/releases/download/0.3.1/Cull-0.3.1-macOS.dmg"
+        sparkle:edSignature="KhPwlXuKjhW/pn6U3CEvYhyBrLfr9JCEcftP/Z4vInnbbiEw899qf4GKEnqCaLp2oBUomQa3fO8tYUx/naDGAw=="
+        length="4060428"
+        type="application/octet-stream"
+        sparkle:os="macos"/>
+    </item>
+    <item>
       <title>Version 0.3.0</title>
       <pubDate>Sun, 20 Sep 2026 03:20:46 +0000</pubDate>
       <sparkle:version>0.3.0</sparkle:version>
